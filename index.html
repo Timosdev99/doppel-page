@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doppel: stop paying the same invoice twice</title>
+<meta name="claude:search" content="Landing page for Doppel, a Stellar testnet prototype that holds disguised duplicate invoices before payment. Visitors try sample invoices and see which are held or cleared. Bold blue design with invoice slips.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5ff;--ink:#0d1452;--blue:#2433e0;--card:#fff;--line:#c9cff5;--hold:#ffb000;--ok:#0f8a5f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1040;--ink:#eef0ff;--blue:#8e99ff;--card:#151c5c;--line:#2e3885;--ok:#4fd3a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1040;--ink:#eef0ff;--blue:#8e99ff;--card:#151c5c;--line:#2e3885;--ok:#4fd3a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,header,footer{max-width:68rem;margin:auto;padding:1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+.logo{font-size:1.6rem;font-weight:800;text-shadow:4px 3px 0 var(--line)}
+a{color:var(--blue)}
+h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:800;letter-spacing:-.03em;margin:3rem 0 1rem;max-width:12ch;text-shadow:.07em .05em 0 var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:5rem 0 1.5rem}
+p{max-width:62ch}
+.btn{display:inline-block;background:var(--blue);color:var(--bg);padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600}
+.demo{margin-top:3rem;border:2px solid var(--ink);border-radius:14px;padding:1.25rem;background:var(--card)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+button{font:600 .95rem "IBM Plex Sans",system-ui,sans-serif;background:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hold);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.slip{border:1.5px dashed var(--line);border-radius:8px;padding:1rem;overflow-wrap:anywhere}
+.slip h3{font-size:1.1rem;margin-bottom:.5rem}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+dt{opacity:.7}dd{margin:0;font-weight:600}
+.diff{background:var(--hold);color:#0d1452;border-radius:3px;padding:0 .25rem}
+.verdict{border-radius:8px;padding:1rem;border:2px solid var(--ok)}
+.verdict.hold{background:var(--hold);border-color:var(--hold);color:#0d1452}
+.verdict strong{font:800 1.8rem "Bricolage Grotesque",system-ui,sans-serif;display:block}
+ol{padding:0;list-style:none;counter-reset:s;border-top:2px solid var(--ink)}
+ol li{counter-increment:s;display:grid;grid-template-columns:4rem 1fr;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+ol li::before{content:counter(s);font:800 2.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--blue)}
+ol h3{font-size:1.35rem;margin-bottom:.3rem}ol p{margin:0}
+pre{background:#0d1452;color:#eef0ff;padding:1.25rem;border-radius:8px;overflow-x:auto}
+footer{margin-top:4rem;border-top:2px solid var(--ink)}
+.info{grid-template-columns:minmax(10rem,16rem) 1fr;gap:0;border-top:2px solid var(--ink)}
+.info dt,.info dd{padding:.9rem 1rem .9rem 0;border-bottom:1px solid var(--line);font-weight:400}
+.info dt{opacity:1;font-weight:600}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.info{grid-template-columns:1fr}.info dt{border:0;padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><span class="logo">Doppel</span><a href="https://github.com/Timosdev99/doppel-stellar">View the code on GitHub</a></header>
+<main>
+<h1>Don’t pay the same bill twice</h1>
+<p>Doppel checks supplier invoices before money moves on Stellar. When one looks like a disguised copy, it holds the payment for a person to review.</p>
+<a class="btn" href="#run">Run it yourself</a>
+
+<section class="demo" aria-label="Sample invoice check">
+<div class="tabs">
+<button data-case="0" aria-pressed="true">Disguised duplicate</button>
+<button data-case="1" aria-pressed="false">Changed wallet</button>
+<button data-case="2" aria-pressed="false">New invoice</button>
+</div>
+<div class="pair">
+<div class="slip"><h3>Paid earlier</h3><dl><dt>Vendor</dt><dd>Acme Analytics Ltd.</dd><dt>Number</dt><dd>INV-0042</dd><dt>Amount</dt><dd>0.125 XLM</dd><dt>Wallet</dt><dd>Registered</dd></dl></div>
+<div class="slip"><h3>Arrives now</h3><dl id="next"></dl></div>
+</div>
+<div id="verdict" class="verdict" aria-live="polite"></div>
+<p><small>An illustration with sample data. This page does not run the matcher or send payments.</small></p>
+</section>
+
+<h2>The problem</h2>
+<p>A supplier resends a bill. Someone retypes the number, shortens the company name or forwards an old copy. An exact-match check sees a new invoice and pays it. On-chain payments are generally final, so getting the money back usually depends on the recipient sending it.</p>
+
+<h2>What it looks for</h2>
+<dl class="info">
+<dt>Rewritten invoice numbers</dt><dd>INV-0042 and inv_42 are treated as the same number.</dd>
+<dt>Altered vendor names</dt><dd>Small misspellings and changed endings such as Ltd or LLC.</dd>
+<dt>Look-alike charges</dt><dd>The same vendor, amount and similar items within 14 days.</dd>
+<dt>Changed payout wallets</dt><dd>An address that differs from the vendor’s registered one.</dd>
+<dt>Unknown vendors</dt><dd>A name that matches nobody in your registry.</dd>
+</dl>
+
+<h2>Where it could fit</h2>
+<dl class="info">
+<dt>Small finance teams</dt><dd>Check supplier bills before a payment run, including bills that arrive by more than one route.</dd>
+<dt>Importers and distributors</dt><dd>Review repeat orders from the same supplier without approving every one by hand.</dd>
+<dt>Grant and community treasuries</dt><dd>Separate the person who submits a payment from the person who releases a held one.</dd>
+<dt>Payment agents and apps</dt><dd>Use the Rust matcher as a check before an automated payment.</dd>
+</dl>
+<p><small>These are intended uses. The prototype has not been trialled with any of these groups.</small></p>
+
+<h2>Who controls the money</h2>
+<dl class="info">
+<dt>Registered wallets only</dt><dd>The contract takes the payee from its vendor registry, never from the invoice.</dd>
+<dt>Two roles</dt><dd>An operator submits. A separate approver releases or rejects. The local web demo holds both roles for convenience.</dd>
+<dt>A payment limit</dt><dd>Invoices above the per-invoice limit are held. There is no daily limit yet.</dd>
+<dt>Private details</dt><dd>Invoice contents stay off-chain. The contract receives a hash, vendor ID, amount and hold flag.</dd>
+</dl>
+
+<h2>How a payment gets through</h2>
+<ol>
+<li><div><h3>Check the invoice</h3><p>Doppel compares it with paid and held invoices, and with the vendor’s registered wallet.</p></div></li>
+<li><div><h3>Pay or hold</h3><p>A Soroban contract pays clear invoices below the limit. Suspicious or large ones wait.</p></div></li>
+<li><div><h3>A person decides</h3><p>A separate approver releases or rejects each held invoice.</p></div></li>
+</ol>
+
+<h2 id="run">Run it on testnet</h2>
+<p>You need Rust, the <code>wasm32v1-none</code> target, Stellar CLI 30.x and an internet connection.</p>
+<pre><code>git clone https://github.com/Timosdev99/doppel-stellar.git
+cd doppel-stellar
+./scripts/demo.sh</code></pre>
+<p><a href="https://stellar.expert/explorer/testnet/contract/CAIPJNOQZYEMCCRTJO2AU6WEGRKEBIDUHP2ODUUUUTBIONXE2XNPYECR">See the deployed testnet contract</a></p>
+
+<h2>A second look before the money moves</h2>
+<p>Doppel sees past a new number format or a misspelled name, shows you why it stopped, and lets your approver make the call. It is open source, with tests you can run yourself, and it works today on Stellar testnet.</p>
+<a class="btn" href="https://github.com/Timosdev99/doppel-stellar">Explore the code</a>
+</main>
+<footer>Built for Stellar Hacks: Full Orbit. MIT licensed.</footer>
+<script>
+const cases=[
+ {f:[["Vendor","Acme Analytcs LLC",1],["Number","inv_42",1],["Amount","0.125 XLM"],["Wallet","Registered"]],t:"Held for review",r:"The vendor name and number are written differently, but they match a paid invoice."},
+ {f:[["Vendor","Acme Analytics Ltd."],["Number","INV-0057",1],["Amount","0.300 XLM",1],["Wallet","Unknown address",1]],t:"Held for review",r:"The payout wallet differs from the one registered for this vendor."},
+ {f:[["Vendor","Acme Analytics Ltd."],["Number","INV-0058",1],["Amount","0.210 XLM",1],["Wallet","Registered"]],t:"Safe to pay",r:"New number and amount, different items, and the registered wallet."}
+];
+const buttons=[...document.querySelectorAll("[data-case]")];
+function show(i){
+ const c=cases[i];
+ document.getElementById("next").innerHTML=c.f.map(([k,v,d])=>`<dt>${k}</dt><dd>${d?`<span class="diff">${v}</span>`:v}</dd>`).join("");
+ const el=document.getElementById("verdict");
+ el.className="verdict"+(i<2?" hold":"");
+ el.innerHTML=`<strong>${c.t}</strong>${c.r}`;
+ buttons.forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</body>
+</html>
