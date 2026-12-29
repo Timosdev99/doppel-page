@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Doppel: don’t pay the same bill twice">
 <meta property="og:description" content="Holds disguised duplicate invoices before a Stellar payment leaves.">
-<meta property="og:url" content="https://timosdev99.github.io/doppel-stellar/">
-<meta property="og:image" content="https://timosdev99.github.io/doppel-stellar/og.png">
+<meta property="og:url" content="https://doppel-page.vercel.app/">
+<meta property="og:image" content="https://doppel-page.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -98,7 +98,7 @@ footer{margin-top:4rem;border-top:2px solid var(--ink)}
 <dt>Grant and community treasuries</dt><dd>Separate the person who submits a payment from the person who releases a held one.</dd>
 <dt>Payment agents and apps</dt><dd>Use the Rust matcher as a check before an automated payment.</dd>
 </dl>
-
+<p><small>These are intended uses.</small></p>
 
 <h2>Who controls the money</h2>
 <dl class="info">
@@ -120,6 +120,10 @@ footer{margin-top:4rem;border-top:2px solid var(--ink)}
 <pre><code>git clone https://github.com/Timosdev99/doppel-stellar.git
 cd doppel-stellar
 ./scripts/demo.sh</code></pre>
+<h3>Then open the web app</h3>
+<p>The demo deploys your contract and writes <code>.env</code>. From the same folder, start the local server and open <code>http://127.0.0.1:8787</code>.</p>
+<pre><code>set -a; source .env; set +a
+cargo run --quiet -p doppel-cli -- serve</code></pre>
 <p><a href="https://stellar.expert/explorer/testnet/contract/CAIPJNOQZYEMCCRTJO2AU6WEGRKEBIDUHP2ODUUUUTBIONXE2XNPYECR">See the deployed testnet contract</a></p>
 
 <h2>A second look before the money moves</h2>
